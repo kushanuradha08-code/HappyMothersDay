@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To The Best Mom In The World 🌸</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial, sans-serif;
+            overflow:hidden;
+            background:linear-gradient(45deg,#ffdde1,#ee9ca7);
+            background-size:400% 400%;
+            animation:gradientShift 8s ease infinite;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        @keyframes gradientShift{
+            0%{background-position:0% 50%;}
+            50%{background-position:100% 50%;}
+            100%{background-position:0% 50%;}
+        }
+
+        .container{
+            width:100%;
+            height:100vh;
+            position:relative;
+            overflow:hidden;
+        }
+
+        .slide{
+            position:absolute;
+            width:100%;
+            height:100%;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            flex-direction:column;
+            text-align:center;
+            opacity:0;
+            transform:translateX(100%);
+            transition:all 1s cubic-bezier(0.68,-0.55,0.265,1.55);
+            overflow-y:auto;
+            padding:40px 20px;
+            justify-content:flex-start;
+        }
+
+        .slide.active{
+            opacity:1;
+            transform:translateX(0);
+        }
+
+        .slide.prev{
+            transform:translateX(-100%);
+        }
+
+        .slide-content{
+            max-width:850px;
+            animation:bounceIn 1.5s ease-out;
+        }
+
+        @keyframes bounceIn{
+            0%{
+                transform:scale(0.3);
+                opacity:0;
+            }
+            50%{
+                transform:scale(1.05);
+            }
+            70%{
+                transform:scale(0.9);
+            }
+            100%{
+                transform:scale(1);
+                opacity:1;
+            }
+        }
+
+        .mom-photo{
+            width:220px;
+            height:220px;
+            border-radius:50%;
+            object-fit:cover;
+            border:6px solid white;
+            box-shadow:0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom:25px;
+        }
+
+        .main-title{
+            font-size:4rem;
+            font-weight:bold;
+            margin-bottom:20px;
+            background:linear-gradient(45deg,#ff4f81,#c44569);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            background-clip:text;
+            animation:glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow{
+            from{
+                filter:drop-shadow(0 0 20px #ff6b9d);
+            }
+            to{
+                filter:drop-shadow(0 0 30px #c44569);
+            }
+        }
+
+        .subtitle{
+            font-size:1.7rem;
+            color:white;
+            margin-bottom:25px;
+            line-height:1.5;
+            text-shadow:2px 2px 4px rgba(0,0,0,0.3);
+            animation:float 3s ease-in-out infinite;
+        }
+
+        @keyframes float{
+            0%,100%{
+                transform:translateY(0px);
+            }
+            50%{
+                transform:translateY(-10px);
+            }
+        }
+
+        .emoji-cluster{
+            font-size:4rem;
+            margin:20px 0;
+            animation:emojiDance 2s ease-in-out infinite;
+        }
+
+        @keyframes emojiDance{
+            0%,100%{
+                transform:rotate(-5deg) scale(1);
+            }
+            25%{
+                transform:rotate(5deg) scale(1.1);
+            }
+            75%{
+                transform:rotate(-2deg) scale(1.05);
+            }
+        }
+
+        .special-message{
+            font-size:1.3rem;
+            color:white;
+            line-height:1.8;
+            margin-top:20px;
+            text-shadow:1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .cta-button{
+            background:linear-gradient(45deg,#ff4f81,#c44569);
+            color:white;
+            border:none;
+            padding:18px 40px;
+            font-size:1.3rem;
+            border-radius:50px;
+            cursor:pointer;
+            margin-top:30px;
+            box-shadow:0 10px 30px rgba(255,107,157,0.4);
+            transition:0.3s ease;
+        }
+
+        .cta-button:hover{
+            transform:translateY(-5px) scale(1.05);
+            box-shadow:0 15px 40px rgba(255,107,157,0.6);
+        }
+
+        .heart-float{
+            position:absolute;
+            font-size:2rem;
+            pointer-events:none;
+            animation:floatUp 5s linear forwards;
+        }
+
+        @keyframes floatUp{
+            0%{
+                opacity:1;
+                transform:translateY(0) scale(0);
+            }
+
+            10%{
+                transform:translateY(0) scale(1);
+            }
+
+            100%{
+                opacity:0;
+                transform:translateY(-100vh) scale(1.5);
+            }
+        }
+
+        .progress-dots{
+            position:absolute;
+            bottom:30px;
+            left:50%;
+            transform:translateX(-50%);
+            display:flex;
+            gap:15px;
+        }
+
+        .dot{
+            width:15px;
+            height:15px;
+            border-radius:50%;
+            background:rgba(255,255,255,0.5);
+            cursor:pointer;
+            transition:0.3s ease;
+        }
+
+        .dot.active{
+            background:#ff4f81;
+            transform:scale(1.3);
+            box-shadow:0 0 10px #ff4f81;
+        }
+
+        .signature{
+            margin-top:25px;
+            color:white;
+            font-size:1.2rem;
+        }
+
+        @media(max-width:768px){
+
+            .main-title{
+                font-size:2.5rem;
+            }
+
+            .subtitle{
+                font-size:1.2rem;
+            }
+
+            .emoji-cluster{
+                font-size:3rem;
+            }
+
+            .special-message{
+                font-size:1rem;
+            }
+
+            .mom-photo{
+                width:170px;
+                height:170px;
+            }
+        }
+    </style>
+</head>
+
+<body style="overflow-y:auto; overflow-x:hidden;">
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+      <source src="mumsong.mp3" type="audio/mp3">
+    </audio>
+
+    <div class="container">
+
+        <!-- Slide 1 -->
+        <div class="slide active">
+
+            <div class="slide-content">
+
+                <!-- Replace mom.jpg with your mom's picture -->
+                <img src="IMG1.jpg" alt="Mom Photo" class="mom-photo">
+
+                <div class="main-title">
+                    Happy Mother's Day MataShree ❤️
+                </div>
+
+                <div class="subtitle">
+                    I Love You Till Moon And Back🌸
+                </div>
+
+                <div class="emoji-cluster">
+                    💖🌸✨💐🥹
+                </div>
+
+                <button class="cta-button" onclick="nextSlide()">
+                    Open My Heart 💖
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide">
+
+            <div class="slide-content">
+
+                <img src="IMG2.jpeg" alt="Mom Photo" class="mom-photo">
+
+                <div class="main-title">
+                    You Are My Strength Mom 💪❤️
+                </div>
+
+                <div class="subtitle">
+                    No one can replace your love Mom ❤️
+                </div>
+
+                <div class="emoji-cluster">
+                    🌹💕👑🌈💝🫶
+                </div>
+
+                <div class="special-message">
+                    Maa , aap meri duniya ho ❤️ <br><br>
+
+                    Thank you for always supporting me,
+                    understanding me, and loving me unconditionally.
+                    Aap jaisi koi nahi 🌸 <br><br>
+
+                    Mom ,thank you for loving me even on my worst days.
+                    Your sacrifices, your care, your late-night worries,
+                    and your endless support mean everything to me.
+                    No matter how old I grow,
+                    I will always need your love ❤️
+                </div>
+
+                <button class="cta-button" onclick="nextSlide()">
+                    A Special Surprise 🎁
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide">
+
+            <div class="slide-content">
+
+                <img src="IMJ3.jpg" alt="Mom Photo" class="mom-photo">
+
+                <div class="main-title">
+                    I Love You Mom ❤️
+                </div>
+
+                <div class="subtitle">
+                    You are my biggest supporter  🌸
+                </div>
+
+                <div class="emoji-cluster">
+                    🥹❤️🌹💐✨
+                </div>
+
+                <div class="special-message">
+                    Happy Mother’s Day Maa ❤️
+Aapko thank you bolne ke liye mere paas kabhi enough words nahi ho sakte, kyunki aapne mere liye jo kuch bhi kiya hai woh priceless hai. Mere chhote se chhote achievements se lekar meri badi failures tak, aap hamesha mere saath khadi rahi mujhe support kiya, protect kiya aur bina kisi condition ke pyaar diya.
+Aapne hamesha apni khushiyan aur comfort sacrifice ki sirf meri smile dekhne ke liye.
+Kabhi kabhi main itna express nahi kar pata, lekin main dil se aapki har chhoti badi cheez appreciate karta hoon. Aap sirf meri maa nahi ho, aap meri safest place ho, meri biggest blessing ho aur duniya ka sabse pure love ho.
+Main promise karta hoon ki hamesha aapko proud feel karwaunga. 💖
+                </div>
+
+                <div class="signature">
+                    Forever Your Child ❤️
+                </div>
+
+                <button class="cta-button" onclick="restartSlides()">
+                    Watch Again 🎠
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Progress Dots -->
+        <div class="progress-dots">
+            <div class="dot active" onclick="goToSlide(1)"></div>
+            <div class="dot" onclick="goToSlide(2)"></div>
+            <div class="dot" onclick="goToSlide(3)"></div>
+        </div>
+
+    </div>
+
+    <script>
+
+        let currentSlide = 1;
+        const totalSlides = 3;
+
+        function nextSlide(){
+
+            const slides = document.querySelectorAll('.slide');
+
+            slides[currentSlide - 1].classList.remove('active');
+            slides[currentSlide - 1].classList.add('prev');
+
+            currentSlide++;
+
+            if(currentSlide > totalSlides){
+                currentSlide = 1;
+            }
+
+            setTimeout(() => {
+
+                slides.forEach(slide => {
+                    slide.classList.remove('active','prev');
+                });
+
+                slides[currentSlide - 1].classList.add('active');
+
+                updateDots();
+
+            },100);
+
+            createHeart();
+        }
+
+        function goToSlide(slideNum){
+
+            const slides = document.querySelectorAll('.slide');
+
+            slides.forEach(slide => {
+                slide.classList.remove('active','prev');
+            });
+
+            currentSlide = slideNum;
+
+            slides[currentSlide - 1].classList.add('active');
+
+            updateDots();
+
+            createHeart();
+        }
+
+        function restartSlides(){
+            goToSlide(1);
+        }
+
+        function updateDots(){
+
+            const dots = document.querySelectorAll('.dot');
+
+            dots.forEach((dot,index) => {
+                dot.classList.toggle('active', index + 1 === currentSlide);
+            });
+        }
+
+        function createHeart(){
+
+            const heart = document.createElement('div');
+
+            heart.className = 'heart-float';
+
+            heart.innerHTML =
+            ['🌸','🌺','💖','✨','💐','💕'][Math.floor(Math.random()*6)];
+
+            heart.style.left = Math.random() * 100 + '%';
+
+            heart.style.animationDuration =
+            (Math.random() * 3 + 3) + 's';
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            },5000);
+        }
+        
+        // Auto slide removed
+
+        // Click anywhere for next slide
+        document.addEventListener('click', function(e){
+
+            if(
+                !e.target.closest('.cta-button') &&
+                !e.target.closest('.progress-dots')
+            ){
+                nextSlide();
+            }
+        });
+
+        // Keyboard controls
+        document.addEventListener('keydown', function(e){
+
+            if(e.key === 'ArrowRight' || e.key === ' '){
+
+                e.preventDefault();
+
+                nextSlide();
+
+            }else if(e.key === 'ArrowLeft'){
+
+                goToSlide(
+                    currentSlide === 1 ? totalSlides : currentSlide - 1
+                );
+            }
+        });
+// Auto play music after first touch/click
+document.addEventListener("click", () => {
+    const music = document.getElementById("bgMusic");
+
+    music.play().catch(() => {
+        console.log("Autoplay blocked");
+    });
+}, { once: true });
+    </script>
+
+</body>
+</html>
